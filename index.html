@@ -227,12 +227,15 @@ main{max-width:1180px;margin:0 auto;padding:22px 22px 40px}
 
   <form class="lg-card" id="lgForm" autocomplete="on">
     <h1 class="lg-title">Como fazer</h1>
-    <p class="lg-sub">Psiu! Como você se chama?</p>
+    <p class="lg-sub">Psiu! Qual é a senha?</p>
+    <label for="lgPw">Senha</label>
+    <div class="pw"><input type="password" id="lgPw" placeholder="Digite a senha" autocomplete="current-password" required>
+      <button type="button" id="lgEye" aria-label="Mostrar senha" title="Mostrar/ocultar">👁</button></div>
     <label for="lgNome">Seu nome <small>(para registrar quem editou)</small></label>
-    <input type="text" id="lgNome" placeholder="Ex.: Mimi" maxlength="40" autocomplete="name" required>
+    <input type="text" id="lgNome" placeholder="Ex.: Mimi" maxlength="40" autocomplete="name">
     <div class="lg-err" id="lgErr" role="alert"></div>
     <button class="btn big" id="lgGo" type="submit">Entrar 🌿</button>
-    <p class="lg-note">Todo mundo que entra vê e edita os mesmos processos.</p>
+    <p class="lg-note">Todo mundo que tem a senha vê e edita os mesmos processos.</p>
   </form>
 
   <form class="lg-card" id="sbForm" hidden>
@@ -487,10 +490,10 @@ async function iniciar(key,cfg){
     $('#cmRoot').innerHTML='<div class="cm-vz"><img src="assets/folha.webp" alt="">Não consegui abrir os processos: '+esc(er.message)+'<br><br><button class="btn" id="btnRe" type="button">Reconfigurar token</button></div>';$('#btnRe').onclick=()=>abrirSetup();return;}
   S.cur=null;cmRender();clearInterval(S.poll);S.poll=setInterval(refresh,40000);}
 function abrirSetup(){const d=detectRepo();$('#sbOwner').value=(GH.cfg&&GH.cfg.owner)||d.owner;$('#sbRepo').value=(GH.cfg&&GH.cfg.repo)||d.repo;$('#sbTok').value='';$('#sbErr').textContent='';showOnly('sbForm');}
-const PW_PADRAO='FLORA';
+$('#lgEye').onclick=()=>{const i=$('#lgPw');i.type=i.type==='password'?'text':'password';};
 $('#lgForm').addEventListener('submit',async ev=>{ev.preventDefault();const f=$('#lgForm'),btn=$('#lgGo'),err=$('#lgErr');err.textContent='';
   const nome=$('#lgNome').value.trim();btn.disabled=true;btn.textContent='Abrindo…';
-  try{const key=await abrirComSenha(PW_PADRAO);S.nome=nome||lsGet('cf_nome')||'Alguém';if(nome)lsSet('cf_nome',nome);
+  try{const key=await abrirComSenha($('#lgPw').value);S.nome=nome||lsGet('cf_nome')||'Alguém';if(nome)lsSet('cf_nome',nome);
     ssSet('cf_k',b64e(new Uint8Array(await crypto.subtle.exportKey('raw',key))));
     const cfg=await carregarConfig(key);if(!cfg){S.key=key;abrirSetup();return;}await iniciar(key,cfg);}
   catch(er){err.textContent=er.message||'Algo deu errado.';if(er.senha)shake(f);}
@@ -516,7 +519,7 @@ $('#btnCfg').onclick=abrirSetup;
   const k=ssGet('cf_k');
   if(k){try{const key=await crypto.subtle.importKey('raw',b64d(k),'AES-GCM',true,['encrypt','decrypt']);const chk=await fetchBin('data/check.bin');await dec(key,chk);
     const cfg=await carregarConfig(key);if(cfg){await iniciar(key,cfg);return;}S.key=key;abrirSetup();return;}catch(e){ssDel('cf_k');}}
-  showOnly('lgForm');$('#lgNome').focus();
+  showOnly('lgForm');$('#lgPw').focus();
 })();
 })();
 </script>

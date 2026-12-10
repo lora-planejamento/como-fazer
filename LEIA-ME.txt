@@ -1,0 +1,37 @@
+COMO FAZER - PUBLICAR NO GITHUB PAGES (passo a passo)
+
+O que tem aqui
+  index.html   o site
+  assets/      as artes (ondas, fios dourados, folha)
+  data/        os 3 processos atuais + imagens, TUDO CRIPTOGRAFADO com a senha
+
+1) Criar o repositorio
+   - Entre no GitHub na organizacao lora-planejamento (a mesma do estoque-flora).
+   - New repository > nome: como-fazer > Public > Create.
+
+2) Subir os arquivos
+   - Na pagina do repositorio: "uploading an existing file".
+   - Arraste PARA DENTRO da janela o index.html e as pastas assets e data (de dentro da pasta descompactada).
+   - Commit changes.
+
+3) Ligar o site
+   - Settings > Pages > Source: "Deploy from a branch" > Branch: main / (root) > Save.
+   - Em 1-2 minutos o endereco aparece: https://lora-planejamento.github.io/como-fazer/
+
+4) Criar o token (a "chave" que permite o time gravar)
+   - GitHub > sua foto > Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token.
+   - Resource owner: lora-planejamento (se nao aparecer, a organizacao precisa permitir tokens; veja a observacao abaixo).
+   - Expiration: o maior prazo possivel.
+   - Repository access: "Only select repositories" > como-fazer.
+   - Permissions > Repository permissions > Contents: Read and write.
+   - Generate token e copie o texto que comeca com github_pat_
+
+5) Primeiro acesso (so uma vez)
+   - Abra o endereco, digite a senha e seu nome.
+   - A tela "Ultima etapa" aparece: confira conta e repositorio, cole o token e clique "Testar e salvar".
+   - Pronto: dai em diante todo mundo so entra com a senha.
+
+Observacoes
+   - Se o token expirar, use "Reconfigurar token" no rodape do site.
+   - Se a organizacao bloquear tokens, crie o token na conta pessoal e coloque o repositorio la, ou peca para a TI liberar.
+   - Para trocar a senha, e preciso regenerar a pasta data/ (me peca).
